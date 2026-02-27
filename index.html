@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAccess - Modern Hospital Management</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="Icon" href="./Assets/Screenshot 2026-02-27 121830.png">
+</head>
+
+<body>
+    <!-- Background Decorators -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <div id="app-container" class="glass-container">
+
+        <!-- Header -->
+        <header id="main-header" class="hidden">
+            <div class="logo">
+                <svg class="med-shield-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="30%" stop-color="#f8fafc" />
+                            <stop offset="70%" stop-color="#cbd5e1" />
+                            <stop offset="100%" stop-color="#94a3b8" />
+                        </linearGradient>
+                        <linearGradient id="accentGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#bae6fd" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M50 5 C50 5, 95 14, 95 45 C95 85, 50 115, 50 115 C50 115, 5 85, 5 45 C5 14, 50 5, 50 5 Z"
+                        fill="none" stroke="url(#silverGrad)" stroke-width="6" stroke-linejoin="round"
+                        style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.5))" />
+                    <path d="M14 45 C14 25, 30 17, 46 14" fill="none" stroke="url(#accentGrad)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <path d="M86 45 C86 75, 65 95, 50 104" fill="none" stroke="url(#accentGrad)" stroke-width="3"
+                        stroke-linecap="round" />
+                    <path d="M42 40 h16 v12 h12 v16 h-12 v12 h-16 v-12 h-12 v-16 h12 z" fill="url(#silverGrad)"
+                        style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.6))" />
+                </svg>
+                <span data-i18n="app_title">MediAccess</span>
+            </div>
+            <div class="header-actions">
+                <span id="current-location-badge" class="badge"></span>
+                <button class="btn btn-outline btn-sm" onclick="app.navigate('location')" data-i18n="nav_change">
+                    <i class="fa-solid fa-location-dot"></i> Change Location
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- View 1: Location Selection -->
+            <section id="view-location" class="view active">
+                <div class="lang-selector-corner">
+                    <i class="fa-solid fa-language"></i>
+                    <select class="input-glass lang-select" onchange="app.changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                    </select>
+                </div>
+                <div class="splash-screen">
+                    <div class="logo-large">
+                        <div
+                            style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                            <!-- Shield Logo -->
+                            <svg class="med-shield-svg heartbeat" viewBox="0 0 100 120"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="silverGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#ffffff" />
+                                        <stop offset="30%" stop-color="#f8fafc" />
+                                        <stop offset="70%" stop-color="#cbd5e1" />
+                                        <stop offset="100%" stop-color="#94a3b8" />
+                                    </linearGradient>
+                                    <linearGradient id="accentGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#38bdf8" />
+                                        <stop offset="100%" stop-color="#bae6fd" />
+                                    </linearGradient>
+                                </defs>
+                                <path
+                                    d="M50 5 C50 5, 95 14, 95 45 C95 85, 50 115, 50 115 C50 115, 5 85, 5 45 C5 14, 50 5, 50 5 Z"
+                                    fill="none" stroke="url(#silverGrad2)" stroke-width="6" stroke-linejoin="round"
+                                    style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.5))" />
+                                <path d="M14 45 C14 25, 30 17, 46 14" fill="none" stroke="url(#accentGrad2)"
+                                    stroke-width="3" stroke-linecap="round" />
+                                <path d="M86 45 C86 75, 65 95, 50 104" fill="none" stroke="url(#accentGrad2)"
+                                    stroke-width="3" stroke-linecap="round" />
+                                <path d="M42 40 h16 v12 h12 v16 h-12 v12 h-16 v-12 h-12 v-16 h12 z"
+                                    fill="url(#silverGrad2)" style="filter:drop-shadow(0 4px 6px rgba(0,0,0,0.6))" />
+                            </svg>
+                            <!-- Text Stack -->
+                            <div
+                                style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;">
+                                <h1 class="my" style="margin-left: 0; line-height: 1;" data-i18n="app_title">MediAccess
+                                </h1>
+                                <p style="margin: 0; font-size: 1.15rem; color: #cbd5e1;" data-i18n="app_desc">Hospital
+                                    Management System</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="location-box">
+                        <h2 data-i18n="select_loc">Select Your Location</h2>
+                        <div class="form-stacked mt-2"
+                            style="max-width: 400px; margin-left: auto; margin-right: auto; text-align: left;">
+                            <div class="form-group">
+                                <label class="text-sm mb-1" style="display:block; color:var(--light);"
+                                    data-i18n="lbl_state">State</label>
+                                <select id="select-state" class="input-glass" onchange="app.onStateChange()">
+                                    <option value="" disabled selected>Choose a State</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="text-sm mb-1" style="display:block; color:var(--light);"
+                                    data-i18n="lbl_district">District</label>
+                                <select id="select-district" class="input-glass" disabled
+                                    onchange="app.onDistrictChange()">
+                                    <option value="" disabled selected data-i18n="opt_dist_first">Choose District first
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-1">
+                                <label class="text-sm mb-1" style="display:block; color:var(--light);"
+                                    data-i18n="lbl_city">City / Area</label>
+                                <select id="select-city" class="input-glass" disabled onchange="app.onCityChange()">
+                                    <option value="" disabled selected data-i18n="opt_city_first">Choose City first
+                                    </option>
+                                </select>
+                            </div>
+
+                            <button id="btn-explore" class="btn btn-primary w-full" disabled onclick="app.exploreCity()"
+                                data-i18n="btn_explore">
+                                <i class="fa-solid fa-magnifying-glass"></i> Explore Hospitals
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Home Dashboard -->
+            <section id="view-home" class="view hidden">
+                <div class="dashboard-header flex-between mb-2">
+                    <h2 data-i18n="nav_dash">Dashboard</h2>
+                    <div class="action-buttons row">
+                        <button class="btn btn-danger pulse" onclick="app.triggerAmbulance()" data-i18n="btn_amb">
+                            <i class="fa-solid fa-truck-medical"></i> Ambulance Alert
+                        </button>
+                        <button class="btn btn-primary" onclick="app.openPatientPortal()" data-i18n="btn_portal">
+                            <i class="fa-solid fa-user-injured"></i> Patient Portal
+                        </button>
+                        <button class="btn btn-secondary" onclick="app.openModal('admin-modal')" data-i18n="btn_admin">
+                            <i class="fa-solid fa-user-shield"></i> Admin (Add Hospital)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-stats flex-between mb-2">
+                    <div class="stat-card blood-bank" onclick="app.openBloodBank()">
+                        <div class="stat-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="stat-info">
+                            <h4 data-i18n="bb_title">Blood Bank</h4>
+                            <p data-i18n="bb_desc">Register & Donate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hospitals-section">
+                    <div class="flex-between">
+                        <h3>Hospitals in <span id="display-loc"></span></h3>
+                        <div class="filters">
+                            <input type="text" id="hospital-search" placeholder="Search by disease or specs..."
+                                class="input-glass" onkeyup="app.filterHospitals()" data-i18n="search_hosp">
+                        </div>
+                    </div>
+                    <div id="hospitals-grid" class="grid-container mt-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: Hospital Detail -->
+            <section id="view-hospital" class="view hidden">
+                <div class="breadcrump mb-1">
+                    <button class="btn btn-icon" onclick="app.navigate('home')" data-i18n="btn_back"><i
+                            class="fa-solid fa-arrow-left"></i>
+                        Back</button>
+                </div>
+                <div class="hospital-hero glass-panel mb-2">
+                    <div class="flex-between flex-wrap">
+                        <div>
+                            <h2 id="hd-name">Hospital Name</h2>
+                            <p id="hd-rating" class="rating-stars">★★★★☆ (4.5)</p>
+                            <p id="hd-specs">Specialities: ...</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="app.openModal('rating-modal')" data-i18n="btn_rate"><i
+                                class="fa-solid fa-star"></i> Rate Us</button>
+                    </div>
+                </div>
+
+                <div class="hospital-tabs mb-1">
+                    <button class="tab-btn active" onclick="app.switchTab('doctors')" data-i18n="tab_docs">Doctors &
+                        Appointments</button>
+                    <button class="tab-btn" onclick="app.switchTab('facilities')" data-i18n="tab_fac">Facilities &
+                        Beds</button>
+                    <button class="tab-btn" onclick="app.switchTab('pharmacy')" data-i18n="tab_pharm">Medical
+                        Centre</button>
+                    <button class="tab-btn" onclick="app.switchTab('tests')" data-i18n="tab_tests">Clinics &
+                        Tests</button>
+                </div>
+
+                <!-- Tab Content: Doctors -->
+                <div id="tab-doctors" class="tab-content active">
+                    <h3>Available Doctors</h3>
+                    <div id="doctors-list" class="grid-container"></div>
+                </div>
+
+                <!-- Tab Content: Facilities -->
+                <div id="tab-facilities" class="tab-content hidden">
+                    <div class="grid-2">
+                        <div class="glass-panel">
+                            <h3><i class="fa-solid fa-bed-pulse text-danger"></i> ICU Availability</h3>
+                            <div id="icu-status" class="status-box"></div>
+                        </div>
+                        <div class="glass-panel">
+                            <h3><i class="fa-solid fa-bed text-primary"></i> General Beds</h3>
+                            <div id="bed-status" class="status-box"></div>
+                        </div>
+                        <div class="glass-panel">
+                            <h3><i class="fa-solid fa-droplet text-danger"></i> Blood Bank</h3>
+                            <div id="h-blood-status" class="status-box"></div>
+                        </div>
+                        <div class="glass-panel">
+                            <h3><i class="fa-solid fa-truck-medical text-warning"></i> Ambulance</h3>
+                            <div id="h-ambulance-status" class="status-box"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Pharmacy -->
+                <div id="tab-pharmacy" class="tab-content hidden">
+                    <div class="flex-between mb-1">
+                        <h3><i class="fa-solid fa-pills"></i> Pharmacy Stock</h3>
+                        <input type="text" id="medicine-search" class="input-glass" placeholder="Search medicines..."
+                            onkeyup="app.filterMedicines()">
+                    </div>
+                    <div class="table-container">
+                        <table class="glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Medicine Name</th>
+                                    <th>Availability</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="medicine-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Tests -->
+                <div id="tab-tests" class="tab-content hidden">
+                    <h3><i class="fa-solid fa-vial"></i> Available Tests & Clinics</h3>
+                    <div id="tests-list" class="grid-container"></div>
+                </div>
+            </section>
+
+            <!-- View 4: Patient Portal -->
+            <section id="view-patient-portal" class="view hidden">
+                <div class="breadcrump mb-1">
+                    <button class="btn btn-icon" onclick="app.navigate('home')"><i class="fa-solid fa-arrow-left"></i>
+                        Home</button>
+                </div>
+                <div class="glass-panel max-w-md mx-auto" id="patient-login-form">
+                    <h2 class="text-center mb-1"><i class="fa-solid fa-circle-user"></i> Patient Access</h2>
+                    <p class="text-center text-sm mb-2">Enter your Patient ID (1, 2, 3, or 4)</p>
+                    <div class="form-group">
+                        <input type="number" id="patient-id-input" class="input-glass w-full" placeholder="Patient ID">
+                    </div>
+                    <button class="btn btn-primary w-full" onclick="app.loginPatient()">Access Records</button>
+                </div>
+
+                <div id="patient-dashboard" class="hidden">
+                    <div class="patient-hero glass-panel mb-2">
+                        <div class="flex-between">
+                            <div>
+                                <h2 id="pd-name">Patient Name</h2>
+                                <p>ID: <span id="pd-id"></span></p>
+                            </div>
+                            <button class="btn btn-danger" onclick="app.consultEmergencyDoctor()"><i
+                                    class="fa-solid fa-phone"></i> Emergency Consult</button>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="glass-panel">
+                            <h3>Health Status & Disease</h3>
+                            <div id="pd-disease" class="alert-box mb-1"></div>
+                            <h4>Precautions</h4>
+                            <ul id="pd-precautions" class="list-styled"></ul>
+                        </div>
+                        <div class="glass-panel">
+                            <h3><i class="fa-solid fa-apple-whole text-success"></i> Diet & Nutrition</h3>
+                            <p id="pd-diet-desc" class="mb-1"></p>
+                            <h4>Recommended Foods</h4>
+                            <ul id="pd-foods" class="list-styled"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Chatbot UI in Patient Portal -->
+                    <div class="chatbot-container glass-panel mt-2">
+                        <div class="chatbot-header">
+                            <h3><i class="fa-solid fa-robot"></i> AI Health Assistant</h3>
+                            <p class="text-xs">Ask about your diet and precautions</p>
+                        </div>
+                        <div class="chatbot-messages" id="chatbot-messages">
+                            <div class="msg ai">Hello! I am your AI assistant. How can I help you regarding your diet or
+                                precautions today?</div>
+                        </div>
+                        <div class="chatbot-input">
+                            <input type="text" id="chat-input" class="input-glass" placeholder="Type your doubt..."
+                                onkeypress="app.handleChatKeyPress(event)">
+                            <button class="btn btn-primary" onclick="app.sendChatMessage()"><i
+                                    class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer glass-panel mt-2">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3 class="mb-1" data-i18n="ft_team">Meet the Team</h3>
+                    <div class="team-members">
+                        <span class="badge">Vishnu</span>
+                        <span class="badge">Kullayappa</span>
+                        <span class="badge">Gnanesh</span>
+                        <span class="badge">Charshita</span>
+                        <span class="badge">Vishnu</span>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h3 class="mb-1" data-i18n="ft_contact">Contact Details</h3>
+                    <p class="mb-1 text-sm" data-i18n="ft_contact_desc">For any inquiries, feel free to contact us:</p>
+                    <a href="mailto:dkullayappa8483@gmail.com" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-envelope"></i> dkullayappa8483@gmail.com
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 MediAccess. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <!-- Appointment Modal -->
+    <div id="appointment-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Book Appointment</h3>
+                <button class="close-btn" onclick="app.closeModal('appointment-modal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Booking with: <strong id="apt-doc-name"></strong></p>
+                <div class="form-group mb-1 mt-1">
+                    <label>Select Date:</label>
+                    <input type="date" id="apt-date" class="input-glass w-full">
+                </div>
+                <div class="payment-info alert alert-info mb-1">
+                    <i class="fa-solid fa-indian-rupee-sign"></i> 500 Online Payment Required
+                </div>
+                <button class="btn btn-success w-full" onclick="app.processPayment('appointment')">Pay & Get WhatsApp
+                    Token</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-shield"></i> Admin: Add Hospital</h3>
+                <button class="close-btn" onclick="app.closeModal('admin-modal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body form-stacked">
+                <input type="text" id="new-h-name" class="input-glass" placeholder="Hospital Name">
+                <select id="new-h-loc" class="input-glass" disabled>
+                    <option value="">Location loaded in dash</option>
+                </select>
+                <input type="text" id="new-h-specs" class="input-glass" placeholder="Specialities (comma separated)">
+                <button class="btn btn-primary mt-1" onclick="app.addHospital()">Add Hospital</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blood Bank Modal -->
+    <div id="blood-bank-modal" class="modal hidden">
+        <div class="modal-content glass-panel modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-droplet text-danger"></i> Blood Bank - <span id="bb-loc"></span></h3>
+                <button class="close-btn" onclick="app.closeModal('blood-bank-modal')"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2">
+                    <div>
+                        <h4>Blood Availability</h4>
+                        <div id="bb-availability" class="blood-grid mt-1"></div>
+                    </div>
+                    <div class="glass-panel">
+                        <h4>Register to Donate</h4>
+                        <div class="form-stacked mt-1">
+                            <input type="text" id="donor-name" class="input-glass" placeholder="Your Name">
+                            <select id="donor-group" class="input-glass">
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>O+</option>
+                                <option>O-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                            </select>
+                            <input type="text" id="donor-phone" class="input-glass" placeholder="Phone Number">
+                            <button class="btn btn-danger mt-1" onclick="app.registerDonor()">Register & Donate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div id="toast-container"></div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
